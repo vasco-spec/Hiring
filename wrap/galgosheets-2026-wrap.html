@@ -716,12 +716,12 @@
 
   var step=0, ptimer=null;
   function nSteps(s){return +(s.getAttribute('data-steps')||0);}
-  function resetPanels(){
-    clearTimeout(ptimer);
-    [].forEach.call(document.querySelectorAll('.pn'),function(p){p.style.transition='none';p.classList.remove('in','out');p.firstElementChild.classList.remove('on');void p.offsetWidth;p.style.transition='';});
-    [].forEach.call(document.querySelectorAll('.cc.shown'),function(c){c.classList.remove('shown');});
-    [].forEach.call(document.querySelectorAll('.gp1,.gpan'),function(p){p.style.transition='none';p.classList.remove('in','out');void p.offsetWidth;p.style.transition='';});
-    [].forEach.call(document.querySelectorAll('.slide.up'),function(s){s.classList.remove('up');});
+  function resetPanels(sc){
+    var q=function(sel){return sc.querySelectorAll(sel);};
+    [].forEach.call(q('.pn'),function(p){p.style.transition='none';p.classList.remove('in','out');p.firstElementChild.classList.remove('on');void p.offsetWidth;p.style.transition='';});
+    [].forEach.call(q('.cc.shown'),function(c){c.classList.remove('shown');});
+    [].forEach.call(q('.gp1,.gpan'),function(p){p.style.transition='none';p.classList.remove('in','out');void p.offsetWidth;p.style.transition='';});
+    sc.classList.remove('up');
   }
   function applyStep(s,st,dir){
     if(s.classList.contains('steps')){
@@ -748,16 +748,22 @@
       });
     }
   }
+  var leaving=[];
   function show(n){
+    var prev=i;
     i=Math.max(0,Math.min(slides.length-1,n));
+    clearTimeout(ptimer);
     slides.forEach(function(s,k){
       s.classList.toggle('active',k===i);
-      s.classList.remove('play');
+      if(k!==prev||prev===i) s.classList.remove('play');
     });
+    // let the outgoing slide keep its final state while it fades out, then reset it
+    if(prev!==i){ var old=slides[prev]; var tm=setTimeout(function(){ if(slides[i]!==old){ old.classList.remove('play'); resetPanels(old);} },450); leaving.push(tm); }
+    resetPanels(slides[i]);
     void slides[i].offsetWidth;           // restart animations
     slides[i].classList.add('play');
     countUp(slides[i]);
-    step=0; resetPanels(); applyStep(slides[i],0,1);
+    step=0; applyStep(slides[i],0,1);
     barEls.forEach(function(b,k){b.classList.toggle('done',k<=i);});
     ui.classList.toggle('dark',slides[i].getAttribute('data-ui')==='dark');
     try{history.replaceState(null,'','#'+(i+1));}catch(e){}
