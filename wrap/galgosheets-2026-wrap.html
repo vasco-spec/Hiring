@@ -127,7 +127,11 @@
   .s-stat .fromto .arrow{font-size:80px;font-weight:800;opacity:.9}
   .s-stat .fromto .r{text-align:right}
   .s-stat.theme-ink .bigsub{color:#0CAB47;opacity:1;font-weight:800;font-size:56px}
-  .s-stat.theme-ink .fromto{top:1100px}
+  .s-stat.theme-ink .fromto{top:1100px;justify-content:center;padding:44px 40px}
+  .s-stat.theme-ink .fromto .solo{text-align:center}
+  .s-stat.theme-ink .fromto .solo .lab{font-size:46px;font-weight:600;opacity:.9}
+  .s-stat.theme-ink .fromto .solo .val{font-size:110px;letter-spacing:-3px;margin-top:6px}
+  .s-stat.theme-ink .chart{top:1520px}
   .s-stat .fromto .vsep{width:3px;align-self:stretch;background:rgba(255,255,255,.25);border-radius:3px}
   .s-stat .fromto.tight{padding:40px 40px}
   .s-stat .fromto.tight .val{font-size:70px}
@@ -528,12 +532,9 @@
         <div class="big"><span class="cnt-pct">€152</span><small> mil</small></div>
         <div class="bigsub">+111% face a 2025</div>
         <div class="fromto tight">
-          <div><div class="lab">Total 2025</div><div class="val cnt-a">€72.358</div></div>
-          <div class="vsep"></div>
-          <div class="r"><div class="lab">Recorde num mês (nov)</div><div class="val cnt-b">€17.180</div></div>
+          <div class="solo"><div class="lab">Recorde num mês (nov)</div><div class="val cnt-b">€17.180</div></div>
         </div>
         <div class="chart"></div>
-        <div class="note">Receita recebida por mês, com IVA · dezembro ainda a decorrer</div>
           </div></div>
           <div class="pn pn3"><div class="pi s-team">
         <div class="head">
@@ -701,6 +702,7 @@
     var c=s.getAttribute('data-count'); if(!c) return;
     c=c.split('|').map(Number); var f=s.getAttribute('data-fmt');
     var els=[[s.querySelector('.cnt-pct'),0,c[2],(s.getAttribute('data-bigprefix')||'+'),450,900],[s.querySelector('.cnt-a'),0,c[0],'',900,700],[s.querySelector('.cnt-b'),(c[1]>=c[0]?c[0]:0),c[1],'',1100,1600]];
+    els=els.filter(function(e){return e[0];});
     var t0=performance.now(), tok={}; s._tok=tok;
     els.forEach(function(e){ e[0].textContent=e[3]+(e[0].classList.contains('cnt-pct')?e[1]:fmt(e[1],f)); });
     (function tick(now){
