@@ -219,7 +219,7 @@
 
 
   /* ---------- Intro slide ---------- */
-  .s-intro{background:radial-gradient(70% 40% at 85% 15%, rgba(205,238,219,.25) 0%, rgba(205,238,219,0) 70%),radial-gradient(70% 40% at 10% 90%, rgba(12,171,71,.7) 0%, rgba(12,171,71,0) 70%),linear-gradient(170deg,#16201C 0%, #0e1613 100%)}
+  .s-intro{background:transparent}
   .s-intro .lead{position:absolute;left:0;right:0;top:520px;text-align:center;font-weight:800;font-size:76px;letter-spacing:-1px;color:#fff}
   .s-intro .words{position:absolute;left:0;right:0;top:760px;display:flex;flex-direction:column;align-items:center;gap:160px}
   .s-intro .pill{font-size:110px}
@@ -227,7 +227,7 @@
   .slide.play.s-intro .pill{animation:wordIn .5s cubic-bezier(.34,1.56,.64,1) both}
 
   /* ---------- Consolidação ---------- */
-  .s-cons{background:radial-gradient(70% 40% at 85% 15%, rgba(205,238,219,.25) 0%, rgba(205,238,219,0) 70%),radial-gradient(70% 40% at 10% 90%, rgba(12,171,71,.7) 0%, rgba(12,171,71,0) 70%),linear-gradient(170deg,#16201C 0%, #0e1613 100%);color:#fff}
+  .s-cons{background:transparent;color:#fff}
   .s-cons .ghost .lead{position:absolute;left:0;right:0;top:520px;text-align:center;font-weight:800;font-size:76px;letter-spacing:-1px}
   .s-cons .ghost .words{position:absolute;left:0;right:0;top:760px;display:flex;flex-direction:column;align-items:center;gap:160px}
   .s-cons .ghost .pill{font-size:110px;animation:none}
@@ -405,6 +405,16 @@
   .s-goal2 .b3 .lab{font-size:38px;color:#0a8a3a;opacity:1}
   .s-goal2 .b3 .tg{flex-direction:column;align-items:flex-start;gap:10px}
   .s-goal2 .num{white-space:nowrap}
+
+  /* ---------- shared animated background (continuous across dark slides) ---------- */
+  #bgfx{position:absolute;inset:0;overflow:hidden;background:linear-gradient(170deg,#16201C 0%, #0e1613 100%);pointer-events:none}
+  #bgfx .blob{position:absolute;width:1512px;height:1872px;border-radius:50%;will-change:transform}
+  #bgfx .b1{left:162px;top:-585px;background:radial-gradient(closest-side, rgba(205,238,219,.25) 0%, rgba(205,238,219,0) 100%);animation:blobA 16s ease-in-out infinite alternate}
+  #bgfx .b2{left:-648px;top:1170px;background:radial-gradient(closest-side, rgba(12,171,71,.7) 0%, rgba(12,171,71,0) 100%);animation:blobB 19s ease-in-out infinite alternate}
+  #bgfx .b3{left:380px;top:700px;width:1100px;height:1300px;background:radial-gradient(closest-side, rgba(12,171,71,.14) 0%, rgba(12,171,71,0) 100%);animation:blobC 23s ease-in-out infinite alternate}
+  @keyframes blobA{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-320px,260px) scale(1.15)}100%{transform:translate(-120px,620px) scale(.95)}}
+  @keyframes blobB{0%{transform:translate(0,0) scale(1)}50%{transform:translate(360px,-300px) scale(1.2)}100%{transform:translate(120px,-700px) scale(1.05)}}
+  @keyframes blobC{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-420px,-380px) scale(1.25)}100%{transform:translate(-200px,520px) scale(.9)}}
   @keyframes wordIn{0%{opacity:0;transform:translateY(40px) scale(.7)}100%{opacity:1;transform:none}}
   @keyframes wordCycle{0%{opacity:0;transform:translateX(-50%) translateY(40px) scale(.7)}25%{opacity:1;transform:translateX(-50%) scale(1)}80%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-40px) scale(.9)}}
   @keyframes wordLast{0%{opacity:0;transform:translateX(-50%) translateY(40px) scale(.7)}100%{opacity:1;transform:translateX(-50%) scale(1.08)}}
@@ -421,6 +431,7 @@
   <div class="screen" id="screen">
     <div class="island"></div>
     <div class="canvas" id="canvas">
+      <div id="bgfx"><div class="blob b1"></div><div class="blob b3"></div><div class="blob b2"></div></div>
 
       <div class="ui" id="ui"><div class="bars" id="bars"></div></div>
 
