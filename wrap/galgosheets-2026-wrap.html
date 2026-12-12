@@ -410,6 +410,8 @@
   .s-goal2 .b3 .lab{font-size:38px;color:#0a8a3a;opacity:1}
   .s-goal2 .b3 .tg{flex-direction:column;align-items:flex-start;gap:10px}
   .s-goal2 .num{white-space:nowrap}
+  .s-goal2 .mc{opacity:0;transform:translateX(140px);transition:opacity .5s ease-out,transform .6s cubic-bezier(.22,1,.36,1)}
+  .s-goal2 .mc.shown{opacity:1;transform:none}
 
   /* ---------- shared animated background (continuous across dark slides) ---------- */
   #bgfx{position:absolute;inset:0;overflow:hidden;background:linear-gradient(170deg,#16201C 0%, #0e1613 100%);pointer-events:none}
@@ -611,7 +613,7 @@
       </section>
 
       <!-- CHAPTER: OBJETIVOS 2027 (circle → faturação agora → metas) -->
-      <section class="slide s-cons smooth steps s-goal2" data-ui="light" data-steps="7">
+      <section class="slide s-cons smooth steps s-goal2" data-ui="light" data-steps="10">
         <div class="ttl" style="font-size:118px">Objetivos 2027</div>
         <div class="gp1">
         <div class="orbit"></div>
@@ -633,9 +635,9 @@
         </div>
         <div class="gpan gp3">
           <div class="gsub">Meta</div>
-          <div class="gc dark b1"><div class="ctl">Gestão de frotas</div><div class="tg"><div class="num">€17k</div><div class="lab">MRR</div></div><div class="now">hoje €13,0k</div></div>
-          <div class="gc green b2"><div class="ctl">Contabilidade</div><div class="tg"><div class="num">€12k</div><div class="lab">MRR</div></div><div class="now">hoje €590</div></div>
-          <div class="gc white b3"><div class="ctl">Novo negócio</div><div class="tg"><div class="num">€ ???</div><div class="lab">Que meta? Vamos definir juntos</div></div><div class="now"></div></div>
+          <div class="gc dark b1 mc"><div class="ctl">Gestão de frotas</div><div class="tg"><div class="num">€17k</div><div class="lab">MRR</div></div><div class="now">hoje €13,0k</div></div>
+          <div class="gc green b2 mc"><div class="ctl">Contabilidade</div><div class="tg"><div class="num">€12k</div><div class="lab">MRR</div></div><div class="now">hoje €590</div></div>
+          <div class="gc white b3 mc"><div class="ctl">Novo negócio</div><div class="tg"><div class="num">€ ???</div><div class="lab">Que meta? Vamos definir juntos</div></div><div class="now"></div></div>
         </div>
       </section>
 
@@ -719,6 +721,7 @@
   function resetPanels(sc){
     var q=function(sel){return sc.querySelectorAll(sel);};
     [].forEach.call(q('.pn'),function(p){p.style.transition='none';p.classList.remove('in','out');p.firstElementChild.classList.remove('on');void p.offsetWidth;p.style.transition='';});
+    [].forEach.call(q('.mc.shown'),function(c){c.style.transition='none';c.classList.remove('shown');void c.offsetWidth;c.style.transition='';});
     [].forEach.call(q('.cc.shown'),function(c){c.classList.remove('shown');});
     [].forEach.call(q('.gp1,.gpan'),function(p){p.style.transition='none';p.classList.remove('in','out');void p.offsetWidth;p.style.transition='';});
     sc.classList.remove('up');
@@ -732,7 +735,8 @@
       if(gp1){ var base=s.querySelectorAll('.cc').length, pans=[].slice.call(s.querySelectorAll('.gpan'));
         gp1.classList.toggle('out',st>base);
         pans.forEach(function(p,j){var at=base+1+j,last=j===pans.length-1;
-          p.classList.toggle('in',st>=at&&(last||st===at)); p.classList.toggle('out',st>at&&!last);});}
+          p.classList.toggle('in',st>=at&&(last||st===at)); p.classList.toggle('out',st>at&&!last);});
+        var mat=base+pans.length; [].forEach.call(s.querySelectorAll('.mc'),function(c,k){c.classList.toggle('shown',st>mat+k);});}
     }
     if(s.classList.contains('s-grow')){
       s.classList.toggle('up',st>=1);
