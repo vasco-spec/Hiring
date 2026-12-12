@@ -161,20 +161,21 @@
 
       <!-- 2. FLEETS -->
       <section class="slide s-stat theme-green" data-ui="light"
-        data-series="94,98,102,108,119,133,135,139,146,149,151"
-        data-count="94|151|61" data-fmt="int">
+        data-series="88,94,98,102,108,119,133,135,139,146,149,151,156"
+        data-labels="1 jan,Jan,Fev,Mar,Abr,Mai,Jun,Jul,Ago,Set,Out,Nov,Hoje"
+        data-count="88|156|77" data-fmt="int">
         <div class="head">
           <span class="pill l w" style="animation-delay:.12s">Frotas ativas</span>
         </div>
-        <div class="big"><span class="cnt-pct">+61</span><small>%</small></div>
+        <div class="big"><span class="cnt-pct">+77</span><small>%</small></div>
         <div class="bigsub">mais frotas a usar a GalgoSheets</div>
         <div class="fromto">
-          <div><div class="lab">Janeiro</div><div class="val cnt-a">94</div></div>
+          <div><div class="lab">1 de janeiro</div><div class="val cnt-a">88</div></div>
           <div class="arrow">→</div>
-          <div class="r"><div class="lab">Novembro</div><div class="val cnt-b">151</div></div>
+          <div class="r"><div class="lab">Hoje, 12 dez</div><div class="val cnt-b">156</div></div>
         </div>
         <div class="chart"></div>
-        <div class="note">Frotas ativas no fim de cada mês · 109 novas frotas em 2026</div>
+        <div class="note">Frotas ativas no fim de cada mês e hoje · 114 novas frotas em 2026</div>
       </section>
 
       <!-- 3. REVENUE -->
@@ -231,6 +232,7 @@
   function fmt(v,f){ var n=Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.'); return f==='eur'?'€'+n:n; }
   [].forEach.call(document.querySelectorAll('.s-stat'),function(s){
     var d=s.getAttribute('data-series').split(',').map(Number), box=s.querySelector('.chart');
+    var labels=s.getAttribute('data-labels'); labels=labels?labels.split(','):null;
     var w=940,h=560,pt=50,pb=70, mn=Math.min.apply(null,d), mx=Math.max.apply(null,d), pad=(mx-mn)*.12;
     mn-=pad; mx+=pad;
     var x=function(k){return k*(w/(d.length-1));}, y=function(v){return pt+(1-(v-mn)/(mx-mn))*(h-pt-pb);};
@@ -246,7 +248,7 @@
       +'<path class="line" pathLength="1" d="'+line+'"/>'
       +pts.map(function(p,k){return '<circle class="dot'+(k===last?' end':'')+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k===last?18:8)+'"/>';}).join('')
       +(pk!==last?'<text class="peak" x="'+pts[pk][0]+'" y="'+(pts[pk][1]-34)+'" text-anchor="middle">'+fmt(d[pk],s.getAttribute('data-fmt'))+'</text>':'')
-      +d.map(function(v,k){return '<text class="mon" x="'+x(k)+'" y="'+(h-pb+50)+'">'+MONTHS[k]+'</text>';}).join('')
+      +d.map(function(v,k){return '<text class="mon" x="'+x(k)+'" y="'+(h-pb+50)+'">'+(labels?labels[k]:MONTHS[k])+'</text>';}).join('')
       +'</svg>';
     box.innerHTML=svg;
   });
