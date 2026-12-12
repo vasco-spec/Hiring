@@ -126,6 +126,7 @@
   .s-stat .fromto .val{font-weight:800;font-size:84px;letter-spacing:-2px;line-height:1.1}
   .s-stat .fromto .arrow{font-size:80px;font-weight:800;opacity:.9}
   .s-stat .fromto .r{text-align:right}
+  .s-stat .fromto .vsep{width:3px;align-self:stretch;background:rgba(255,255,255,.25);border-radius:3px}
   .s-stat .fromto.tight{padding:40px 40px}
   .s-stat .fromto.tight .val{font-size:70px}
   .s-stat .fromto .arrow.growth{font-size:46px;background:#0CAB47;border-radius:22px;padding:8px 22px;white-space:nowrap}
@@ -518,16 +519,16 @@
           </div></div>
           <div class="pn pn2"><div class="pi s-stat theme-ink"
         data-series="10418.36,10244.95,12601.94,11568.23,14315.24,12883.13,15311.84,12433.52,14704.54,15344.43,17179.75"
-        data-count="10418|17180|152" data-fmt="eur" data-bigprefix="€">
+        data-count="72358|17180|152" data-fmt="eur" data-bigprefix="€">
         <div class="head">
           <span class="pill l g" style="animation-delay:.12s">Receita</span>
         </div>
         <div class="big"><span class="cnt-pct">€152</span><small> mil</small></div>
-        <div class="bigsub">recebidos em 2026, até hoje</div>
+        <div class="bigsub">+111% face a 2025</div>
         <div class="fromto tight">
-          <div><div class="lab">Janeiro</div><div class="val cnt-a">€10.418</div></div>
-          <div class="arrow growth">+65% →</div>
-          <div class="r"><div class="lab">Novembro</div><div class="val cnt-b">€17.180</div></div>
+          <div><div class="lab">Total 2025</div><div class="val cnt-a">€72.358</div></div>
+          <div class="vsep"></div>
+          <div class="r"><div class="lab">Recorde num mês (nov)</div><div class="val cnt-b">€17.180</div></div>
         </div>
         <div class="chart"></div>
         <div class="note">Receita recebida por mês, com IVA · dezembro ainda a decorrer</div>
@@ -697,7 +698,7 @@
   function countUp(s){
     var c=s.getAttribute('data-count'); if(!c) return;
     c=c.split('|').map(Number); var f=s.getAttribute('data-fmt');
-    var els=[[s.querySelector('.cnt-pct'),0,c[2],(s.getAttribute('data-bigprefix')||'+'),450,900],[s.querySelector('.cnt-a'),0,c[0],'',900,700],[s.querySelector('.cnt-b'),c[0],c[1],'',1100,1600]];
+    var els=[[s.querySelector('.cnt-pct'),0,c[2],(s.getAttribute('data-bigprefix')||'+'),450,900],[s.querySelector('.cnt-a'),0,c[0],'',900,700],[s.querySelector('.cnt-b'),(c[1]>=c[0]?c[0]:0),c[1],'',1100,1600]];
     var t0=performance.now(), tok={}; s._tok=tok;
     els.forEach(function(e){ e[0].textContent=e[3]+(e[0].classList.contains('cnt-pct')?e[1]:fmt(e[1],f)); });
     (function tick(now){
