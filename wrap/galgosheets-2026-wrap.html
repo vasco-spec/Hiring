@@ -181,19 +181,19 @@
       <!-- 3. REVENUE -->
       <section class="slide s-stat theme-ink" data-ui="light"
         data-series="10418.36,10244.95,12601.94,11568.23,14315.24,12883.13,15311.84,12433.52,14704.54,15344.43,17179.75"
-        data-count="10418|17180|65" data-fmt="eur">
+        data-count="10418|17180|152" data-fmt="eur" data-bigprefix="€">
         <div class="head">
-          <span class="pill l g" style="animation-delay:.12s">Receita mensal</span>
+          <span class="pill l g" style="animation-delay:.12s">Receita 2026</span>
         </div>
-        <div class="big"><span class="cnt-pct">+65</span><small>%</small></div>
-        <div class="bigsub">de receita por mês, de janeiro a novembro</div>
+        <div class="big"><span class="cnt-pct">€152</span><small> mil</small></div>
+        <div class="bigsub">recebidos em 2026 até hoje · receita mensal +65%</div>
         <div class="fromto">
           <div><div class="lab">Janeiro</div><div class="val cnt-a">€10.418</div></div>
           <div class="arrow">→</div>
           <div class="r"><div class="lab">Novembro</div><div class="val cnt-b">€17.180</div></div>
         </div>
         <div class="chart"></div>
-        <div class="note">Receita recebida por mês, com IVA · €147 mil de janeiro a novembro</div>
+        <div class="note">Receita recebida por mês, com IVA · dezembro ainda a decorrer</div>
       </section>
 
       <!--SLIDES-->
@@ -255,7 +255,7 @@
   function countUp(s){
     var c=s.getAttribute('data-count'); if(!c) return;
     c=c.split('|').map(Number); var f=s.getAttribute('data-fmt');
-    var els=[[s.querySelector('.cnt-pct'),0,c[2],'+',450,900],[s.querySelector('.cnt-a'),0,c[0],'',900,700],[s.querySelector('.cnt-b'),c[0],c[1],'',1100,1600]];
+    var els=[[s.querySelector('.cnt-pct'),0,c[2],(s.getAttribute('data-bigprefix')||'+'),450,900],[s.querySelector('.cnt-a'),0,c[0],'',900,700],[s.querySelector('.cnt-b'),c[0],c[1],'',1100,1600]];
     var t0=performance.now(), tok={}; s._tok=tok;
     els.forEach(function(e){ e[0].textContent=e[3]+(e[0].classList.contains('cnt-pct')?e[1]:fmt(e[1],f)); });
     (function tick(now){
