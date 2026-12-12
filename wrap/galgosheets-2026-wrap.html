@@ -378,6 +378,33 @@
   .slide.play.s-cons.steps.s-goal2 .cc{opacity:0}
   .slide.play.s-cons.steps.s-goal2 .cc.shown{opacity:1;animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
   .slide.play.s-cons.steps.s-goal2 .cc.core.shown{animation:pop .7s cubic-bezier(.34,1.56,.64,1) .5s both}
+
+  /* Objetivos 2027 panels */
+  .s-goal2 .gp1,.s-goal2 .gpan{position:absolute;inset:0;transition:transform .75s cubic-bezier(.65,0,.35,1)}
+  .s-goal2 .gp1.out{transform:translateX(-120%)}
+  .s-goal2 .gpan{transform:translateX(120%)}
+  .s-goal2 .gpan.in{transform:none}
+  .s-goal2 .gpan.out{transform:translateX(-120%)}
+  .s-goal2 .gsub{position:absolute;left:0;right:0;top:440px;text-align:center;font-weight:800;font-size:58px;color:#CDEEDB;letter-spacing:-1px}
+  .s-goal2 .gc{position:absolute;left:90px;right:90px;border-radius:44px;padding:44px 56px;color:#fff}
+  .s-goal2 .gc.dark{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18)}
+  .s-goal2 .gc.green{background:#0CAB47}
+  .s-goal2 .gc.white{background:#fff;color:#16201C}
+  .s-goal2 .ctl{font-weight:800;font-size:60px;letter-spacing:-1px;line-height:1.08}
+  .s-goal2 .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:28px}
+  .s-goal2 .two > div:last-child{text-align:right}
+  .s-goal2 .num{font-weight:900;font-size:120px;letter-spacing:-4px;line-height:1}
+  .s-goal2 .lab{font-weight:500;font-size:36px;opacity:.75;margin-top:8px}
+  .s-goal2 .a1{top:600px}.s-goal2 .a2{top:1150px}
+  .s-goal2 .since2{position:absolute;left:0;right:0;top:1050px;text-align:center;font-weight:700;font-size:42px;opacity:.9;color:#fff}
+  .s-goal2 .b1{top:600px}.s-goal2 .b2{top:1040px}.s-goal2 .b3{top:1480px}
+  .s-goal2 .tg{display:flex;align-items:baseline;gap:22px;margin-top:20px}
+  .s-goal2 .tg .lab{font-size:44px;font-weight:700;opacity:.85}
+  .s-goal2 .now{position:absolute;right:56px;top:52px;font-weight:700;font-size:36px;padding:8px 22px;border-radius:22px;background:rgba(255,255,255,.18)}
+  .s-goal2 .now:empty{display:none}
+  .s-goal2 .b3 .lab{font-size:38px;color:#0a8a3a;opacity:1}
+  .s-goal2 .b3 .tg{flex-direction:column;align-items:flex-start;gap:10px}
+  .s-goal2 .num{white-space:nowrap}
   @keyframes wordIn{0%{opacity:0;transform:translateY(40px) scale(.7)}100%{opacity:1;transform:none}}
   @keyframes wordCycle{0%{opacity:0;transform:translateX(-50%) translateY(40px) scale(.7)}25%{opacity:1;transform:translateX(-50%) scale(1)}80%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-40px) scale(.9)}}
   @keyframes wordLast{0%{opacity:0;transform:translateX(-50%) translateY(40px) scale(.7)}100%{opacity:1;transform:translateX(-50%) scale(1.08)}}
@@ -570,39 +597,35 @@
         </div>
       </section>
 
-      <!-- CHAPTER: OBJETIVOS 2027 -->
-      <section class="slide s-cons smooth steps s-goal2" data-ui="light" data-steps="5">
+      <!-- CHAPTER: OBJETIVOS 2027 (circle → faturação agora → metas) -->
+      <section class="slide s-cons smooth steps s-goal2" data-ui="light" data-steps="7">
         <div class="ttl" style="font-size:118px">Objetivos 2027</div>
+        <div class="gp1">
         <div class="orbit"></div>
         <div class="cc core k1"><span>Fechar o<br>ecossistema</span></div>
           <div class="cc gi g1 k2"><i>1</i><span>100% gestão de frota</span></div>
           <div class="cc gi g2 k3"><i>2</i><span>Integração frota ↔ motorista</span></div>
           <div class="cc gi g3 k4"><i>3</i><span>Nas mãos dos motoristas</span></div>
           <div class="cc gi g4 k5"><i>4</i><span>Mais negócio no ecossistema</span></div>
+        </div>
+        <div class="gpan gp2">
+          <div class="gsub">Faturação agora</div>
+          <div class="gc dark a1"><div class="ctl">Gestão de frotas</div><div class="two">
+            <div><div class="num">156</div><div class="lab">frotas ativas</div></div>
+            <div><div class="num">€13,0k</div><div class="lab">MRR atual</div></div></div></div>
+          <div class="since2">Novas apostas · lançadas em outubro</div>
+          <div class="gc green a2"><div class="ctl">Contabilidade</div><div class="two">
+            <div><div class="num">12</div><div class="lab">clientes ativos</div></div>
+            <div><div class="num">€590</div><div class="lab">MRR atual</div></div></div></div>
+        </div>
+        <div class="gpan gp3">
+          <div class="gsub">Meta para 2027</div>
+          <div class="gc dark b1"><div class="ctl">Gestão de frotas</div><div class="tg"><div class="num">€17k</div><div class="lab">MRR</div></div><div class="now">hoje €13,0k</div></div>
+          <div class="gc green b2"><div class="ctl">Contabilidade</div><div class="tg"><div class="num">€12k</div><div class="lab">MRR</div></div><div class="now">hoje €590</div></div>
+          <div class="gc white b3"><div class="ctl">Novo negócio</div><div class="tg"><div class="num">€ ???</div><div class="lab">Que meta? Vamos definir juntos</div></div><div class="now"></div></div>
+        </div>
       </section>
 
-      <!-- 4. BAU vs NEW BETS -->
-      <section class="slide s-bets" data-ui="light">
-        <div class="head">
-          <span class="pill l w" style="animation-delay:.12s">BAU</span>
-          <span class="pill l g" style="animation-delay:.24s">vs novas apostas</span>
-        </div>
-        <div class="card c0">
-          <div class="ttl">Gestão de frotas</div>
-          <div class="row two">
-            <div><div class="num">156</div><div class="lab">frotas ativas</div></div>
-            <div><div class="num">€13,0k</div><div class="lab">MRR atual</div></div>
-          </div>
-        </div>
-        <div class="since">Novas apostas · lançadas em outubro</div>
-        <div class="card c1 big1">
-          <div class="ttl">Contabilidade</div>
-          <div class="row two">
-            <div><div class="num">12</div><div class="lab">clientes ativos</div></div>
-            <div><div class="num">€590</div><div class="lab">MRR atual</div></div>
-          </div>
-        </div>
-      </section>
 
       <!--SLIDES-->
 
@@ -683,6 +706,7 @@
     clearTimeout(ptimer);
     [].forEach.call(document.querySelectorAll('.pn'),function(p){p.style.transition='none';p.classList.remove('in','out');p.firstElementChild.classList.remove('on');void p.offsetWidth;p.style.transition='';});
     [].forEach.call(document.querySelectorAll('.cc.shown'),function(c){c.classList.remove('shown');});
+    [].forEach.call(document.querySelectorAll('.gp1,.gpan'),function(p){p.style.transition='none';p.classList.remove('in','out');void p.offsetWidth;p.style.transition='';});
     [].forEach.call(document.querySelectorAll('.slide.up'),function(s){s.classList.remove('up');});
   }
   function applyStep(s,st,dir){
@@ -690,6 +714,11 @@
       var off=+(s.getAttribute('data-lead')||0);
       [].forEach.call(s.querySelectorAll('.cc'),function(c,k){c.classList.toggle('shown',k<st-off);});
       if(s.classList.contains('smooth')) s.classList.toggle('up',st>=1);
+      var gp1=s.querySelector('.gp1');
+      if(gp1){ var base=s.querySelectorAll('.cc').length, pans=[].slice.call(s.querySelectorAll('.gpan'));
+        gp1.classList.toggle('out',st>base);
+        pans.forEach(function(p,j){var at=base+1+j,last=j===pans.length-1;
+          p.classList.toggle('in',st>=at&&(last||st===at)); p.classList.toggle('out',st>at&&!last);});}
     }
     if(s.classList.contains('s-grow')){
       s.classList.toggle('up',st>=1);
