@@ -318,6 +318,7 @@
   @keyframes smUp{from{top:980px;font-size:130px;letter-spacing:-3px}to{top:300px;font-size:96px;letter-spacing:-1px}}
   @keyframes subUp{from{top:1180px}to{top:440px}}
   .slide.play.s-cons.smooth.steps .cc.k1.shown{animation-delay:.45s}
+  .slide.play.s-cons.smooth.steps.bets .cc.k1.shown{animation-delay:0s}
 
   /* ---------- Validação ---------- */
   .s-val .vb{position:absolute;left:80px;right:80px;background:none;box-shadow:none;padding:0;border-radius:0;color:#fff}
@@ -524,7 +525,7 @@
       </section>
 
       <!-- 7. NOVAS APOSTAS -->
-      <section class="slide s-cons bets steps smooth" data-ui="light" data-steps="3">
+      <section class="slide s-cons bets steps smooth" data-ui="light" data-steps="4" data-lead="1">
         <div class="ttl">Novas apostas</div>
         <div class="sub">Dos pagamentos à gestão completa</div>
         <div class="cards">
@@ -686,7 +687,8 @@
   }
   function applyStep(s,st,dir){
     if(s.classList.contains('steps')){
-      [].forEach.call(s.querySelectorAll('.cc'),function(c,k){c.classList.toggle('shown',k<st);});
+      var off=+(s.getAttribute('data-lead')||0);
+      [].forEach.call(s.querySelectorAll('.cc'),function(c,k){c.classList.toggle('shown',k<st-off);});
       if(s.classList.contains('smooth')) s.classList.toggle('up',st>=1);
     }
     if(s.classList.contains('s-grow')){
